@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para ti, mi niño</title>
+<meta name="claude:search" content="Una carta de amor digital bajo un cielo de noche con estrellas. Se toca un corazón brillante que explota en corazones, empieza la música y se escribe la carta letra por letra. Fotos tipo polaroid colgadas de un hilo y un botón para mandar besos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky1:#070a22;--sky2:#1a1146;--pink:#ff6fa5;--pink2:#ffb3cf;--gold:#ffd98a;--ink:#f4f1ff;--soft:#c4bdf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.65 "Quicksand",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,#2a0f3d);min-height:100vh}
+h1,h2,.script{font-family:"Parisienne",cursive;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1.2s ease,visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro h1{font-size:clamp(52px,15vw,84px);color:var(--pink2);text-shadow:0 0 24px #ff6fa580}
+#intro .sub{color:var(--soft);margin:10px 0 42px;font-size:17px}
+.hb{position:relative;width:150px;height:150px;border:0;background:none;padding:0;animation:beat 1.3s ease-in-out infinite}
+.hb svg{width:100%;height:100%;filter:drop-shadow(0 0 22px #ff6fa5) drop-shadow(0 0 50px #ff6fa580)}
+.hb::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px solid #ff6fa560;animation:ring 1.3s ease-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.98)}45%{transform:scale(1.08)}}
+@keyframes ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+#intro .tap{margin-top:34px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+</style>
+<div id="intro">
+  <div>
+    <h1>Para ti, mi niño</h1>
+    <p class="sub">Un mes lejos, el mismo amor ✨</p>
+    <button class="hb" id="open" aria-label="Abrir la carta y poner la música">
+      <svg viewBox="0 0 100 92"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9cc2"/><stop offset="1" stop-color="#e8306f"/></linearGradient></defs><path fill="url(#g)" d="M50 90C20 68 2 50 2 28 2 13 14 2 28 2c9 0 17 5 22 13C55 7 63 2 72 2c14 0 26 11 26 26 0 22-18 40-48 62z"/></svg>
+    </button>
+    <p class="tap">Toca el corazón ♥</p>
+  </div>
+</div>
+
+<style>
+main{opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity 1.4s ease .5s,transform 1.4s ease .5s,visibility 0s .5s;position:relative;z-index:1;max-width:760px;margin:0 auto;padding:48px 18px 80px}
+.hero{display:grid;justify-items:center;text-align:center;gap:18px}
+.moon{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,var(--gold) 60%,#e9b04f);box-shadow:0 0 40px #ffd98a90,0 0 90px #ffd98a40}
+.hero h2{font-size:clamp(54px,15vw,86px);color:var(--pink2);text-shadow:0 0 22px #ff6fa560}
+.me{width:min(300px,72vw);aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(var(--pink),var(--gold),var(--pink2),var(--pink));animation:spin 8s linear infinite;box-shadow:0 0 50px #ff6fa560}
+.me img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:5px solid var(--sky1);animation:spin 8s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.player{display:flex;align-items:center;gap:14px;width:min(400px,100%);padding:10px 16px 10px 10px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff26;color:var(--ink);text-align:start;backdrop-filter:blur(6px)}
+.player .pp{flex:none;width:48px;height:48px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:17px}
+.player small{display:block;color:var(--soft);font-size:14px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:22px;margin-inline-start:auto}
+.bars i{width:4px;border-radius:2px;background:var(--gold);animation:eq 1s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.6s}
+.bars.off i{animation-play-state:paused}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+main.show{opacity:1;visibility:visible;transform:none}
+body.locked{overflow:hidden}
+</style>
+<main id="main" aria-hidden="true">
+<section class="hero">
+  <div class="moon" aria-hidden="true"></div>
+  <h2>Mi niño bonito</h2>
+  <div class="me"><img src="img/foto2.jpg" alt="Tú sonriendo"></div>
+  <button class="player" id="player" aria-label="Pausar o reproducir la música">
+    <span class="pp" id="pp">❚❚</span>
+    <span><b>Nunca Dije · Kaay</b><small id="st">Sonando para ti</small></span>
+    <span class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <audio id="aud" src="song.mp3" preload="auto" loop></audio>
+</section>
+
+<style>
+.letter{margin:64px auto 0;position:relative;background:#fffaf6;color:#2b1b3d;border-radius:6px;padding:46px 24px 34px;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff20;background-image:repeating-linear-gradient(transparent 0 31px,#f0dbe5 31px 32px);background-position:0 30px;rotate:-.6deg}
+.letter::before{content:"";position:absolute;top:-16px;left:50%;translate:-50%;width:120px;height:32px;background:#ffb3cfcc;rotate:-3deg;border-radius:3px}
+.letter h3{font-family:"Parisienne",cursive;font-weight:400;font-size:44px;color:#d93b77;margin:0 0 10px;line-height:1.1}
+.letter p{margin:0 0 16px;font-size:17.5px;line-height:32px;min-height:1px}
+.letter p .c{border-right:2px solid #d93b77;animation:blink .8s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.letter .firma{font-family:"Parisienne",cursive;font-size:36px;color:#d93b77;text-align:end;margin:6px 0 0}
+</style>
+<article class="letter" id="letter">
+  <h3>Mi amor ❤️</h3>
+  <div id="paras"></div>
+  <p class="firma">Te amo muchísimo</p>
+</article>
+
+<style>
+.wall{margin-top:80px;text-align:center}
+.wall h2{font-size:clamp(46px,12vw,66px);color:var(--pink2)}
+.wall .hint{color:var(--soft);font-size:15px;margin:4px 0 18px}
+.line{position:relative;padding-top:26px}
+.line::before{content:"";position:absolute;left:-20px;right:-20px;top:22px;height:2px;background:linear-gradient(90deg,transparent,#ffd98a,transparent);box-shadow:0 0 10px #ffd98a}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 30px 30px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.pol{flex:0 0 min(68%,250px);scroll-snap-align:center;margin:0;background:#fff;padding:10px 10px 38px;border-radius:3px;box-shadow:0 16px 34px #0009;position:relative;transform-origin:50% -10px;animation:sway 4s ease-in-out infinite}
+.pol:nth-child(even){animation-delay:-2s}
+.pol::before{content:"";position:absolute;top:-16px;left:50%;translate:-50%;width:14px;height:28px;background:#c98a5a;border-radius:3px;box-shadow:inset 0 0 0 2px #a86d42}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.pol figcaption{position:absolute;left:0;right:0;bottom:6px;font-family:"Parisienne",cursive;font-size:24px;color:#d93b77}
+@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.nav{display:flex;justify-content:center;gap:14px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:var(--ink);font-size:22px}
+</style>
+<section class="wall">
+  <h2>Mis fotos favoritas de ti</h2>
+  <p class="hint">Desliza para verlas todas</p>
+  <div class="line"><div class="track" id="track"></div></div>
+  <div class="nav"><button id="prev" aria-label="Foto anterior">‹</button><button id="next" aria-label="Foto siguiente">›</button></div>
+</section>
+
+<style>
+.kiss{margin-top:80px;text-align:center;display:grid;justify-items:center;gap:16px}
+.kiss h2{font-size:clamp(42px,11vw,60px);color:var(--gold);text-shadow:0 0 20px #ffd98a60}
+.kiss p{margin:0;color:var(--soft);max-width:36ch}
+.kb{min-height:58px;padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff8db8,#e8306f);color:#fff;font-weight:700;font-size:18px;box-shadow:0 12px 34px #e8306f70}
+.kb:active{transform:scale(.96)}
+#kc{color:var(--pink2);font-weight:700;min-height:1.6em}
+.end{margin-top:70px;text-align:center}
+.end .script{font-size:clamp(38px,10vw,54px);color:var(--pink2)}
+.end small{display:block;color:var(--soft);margin-top:6px;font-size:15px}
+</style>
+<section class="kiss">
+  <h2>¿Me extrañas?</h2>
+  <p>Cada vez que me extrañes en este mes, toca el botón. Cada toque es un besito mío para ti.</p>
+  <button class="kb" id="kiss">Mándame un besito 💋</button>
+  <div id="kc" aria-live="polite"></div>
+</section>
+
+<section class="end">
+  <p class="script">Eres mi persona favorita ♥</p>
+  <small>Aquí estoy, eligiéndote todos los días</small>
+</section>
+</main>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* Carta */
+const textos=[
+"Quiero que sepas que, aunque prácticamente no voy a estar contigo durante un mes, eso no significa que vaya a dejar de amarte ni un poquito. Quiero que durante todos esos días nunca olvides lo muchísimo que te amo y lo importante que eres para mí.",
+"Eres un chico increíble, lindo, trabajador y con un corazón que me enamoró muchísimo. Me siento muy afortunado de tenerte en mi vida. Quizá no pueda estar a tu lado todos los días, abrazarte o darte besitos, pero quiero que tengas presente que mi cariño por ti seguirá aquí, tan grande como siempre.",
+"También quiero que sepas algo: me gusta mucho bromear contigo y hacerte reír. Nunca lo hago con la intención de hacerte sentir mal, al contrario, simplemente quiero sacarte una sonrisa, alegrarte un poquito el día y verte feliz. Aunque a veces siento que mis bromas no te gustan mucho, quiero que sepas que siempre las hago con cariño. ❤️",
+"Me enamoraste a pesar de todo, incluso de las circunstancias, y cada día encuentro más razones para quererte. No olvides que tienes a alguien que te ama, que cree en ti y que desea verte cumplir todos tus sueños.",
+"Y por cierto… JAJAJAJA, ¡TU AMARRE SÍ FUNCIONÓ! 😂❤️ Porque mira nada más, aquí estoy, bien enamorado de ti y feliz de tenerte en mi vida.",
+"Te súper amo, mi niño. No lo olvides nunca. Aunque pase casi un mes sin estar cerquita de ti, mi cariño no va a cambiar. Aquí estoy contigo, eligiéndote y queriéndote con todo mi corazón.",
+"No olvides que eres mi persona favorita. Te amo muchísimo. ❤️"];
+const paras=$('paras');
+paras.innerHTML=textos.map(()=>'<p></p>').join('');
+const ps=[...paras.children];
+let typing=false;
+const typeAll=async()=>{
+  if(typing)return;typing=true;
+  for(let i=0;i<ps.length;i++){
+    const chars=[...textos[i]],p=ps[i];
+    if(reduce){p.textContent=textos[i];continue}
+    const c=document.createElement('span');c.className='c';
+    for(let k=0;k<chars.length;k++){
+      p.textContent=chars.slice(0,k+1).join('');p.appendChild(c);
+      await new Promise(r=>setTimeout(r,chars[k]==='.'||chars[k]===','?90:22));
+    }
+    c.remove();
+    await new Promise(r=>setTimeout(r,350));
+  }
+};
+
+/* Fotos */
+const fotos=[1,7,3,11,4,9,5,10,6,8];
+const notas=['mi niño','mi sonrisa favorita','te amo','mi vida','precioso','mi amor','guapo','mío ♥','mi todo','siempre tú'];
+const track=$('track');
+track.innerHTML=fotos.map((n,i)=>`<figure class="pol"><img src="img/foto${n}.jpg" alt="Foto de ti" loading="lazy"><figcaption>${notas[i%notas.length]}</figcaption></figure>`).join('');
+const step=d=>track.scrollBy({left:d*(track.firstElementChild.offsetWidth+18),behavior:'smooth'});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* Música */
+const aud=$('aud'),pp=$('pp'),st=$('st'),bars=$('bars');
+const ui=on=>{pp.textContent=on?'❚❚':'▶';st.textContent=on?'Sonando para ti':'Toca para escucharla';bars.classList.toggle('off',!on)};
+aud.onplay=()=>ui(true);aud.onpause=()=>ui(false);
+aud.onerror=()=>{$('player').hidden=true};
+$('player').onclick=()=>aud.paused?aud.play().catch(()=>{}):aud.pause();
+
+/* Cielo */
+const sky=$('sky'),sx=sky.getContext('2d');let stars=[];
+const sizeSky=()=>{sky.width=innerWidth*devicePixelRatio;sky.height=innerHeight*devicePixelRatio;stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*sky.width,y:Math.random()*sky.height,r:(Math.random()*1.3+.3)*devicePixelRatio,t:Math.random()*6}))};
+sizeSky();addEventListener('resize',sizeSky);
+let shoot=null;
+const drawSky=ts=>{
+  sx.clearRect(0,0,sky.width,sky.height);
+  for(const s of stars){const a=reduce?.8:.45+.45*Math.sin(ts/900+s.t);sx.globalAlpha=a;sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}
+  sx.globalAlpha=1;
+  if(!reduce){
+    if(!shoot&&Math.random()<.004)shoot={x:Math.random()*sky.width*.7,y:Math.random()*sky.height*.4,l:0};
+    if(shoot){shoot.l+=14*devicePixelRatio;const g=sx.createLinearGradient(shoot.x+shoot.l,shoot.y+shoot.l*.5,shoot.x+shoot.l-120,shoot.y+shoot.l*.5-60);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');sx.strokeStyle=g;sx.lineWidth=2*devicePixelRatio;sx.beginPath();sx.moveTo(shoot.x+shoot.l,shoot.y+shoot.l*.5);sx.lineTo(shoot.x+shoot.l-120,shoot.y+shoot.l*.5-60);sx.stroke();if(shoot.l>400*devicePixelRatio)shoot=null}
+    requestAnimationFrame(drawSky);
+  }
+};
+requestAnimationFrame(drawSky);
+
+/* Corazones que explotan */
+const fx=$('fx'),fc=fx.getContext('2d');let parts=[],running=false;
+const sizeFx=()=>{fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio};sizeFx();addEventListener('resize',sizeFx);
+const heart=(x,y,s,c)=>{fc.fillStyle=c;fc.beginPath();fc.moveTo(x,y+s*.3);fc.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);fc.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.75,x,y+s);fc.bezierCurveTo(x,y+s*.75,x+s*.5,y+s*.6,x+s*.5,y+s*.3);fc.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);fc.fill()};
+const cols=['#ff6fa5','#ffb3cf','#ffd98a','#e8306f','#ffffff'];
+const burst=(cx,cy,n)=>{
+  if(reduce)return;const d=devicePixelRatio;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(Math.random()*9+3)*d;parts.push({x:cx*d,y:cy*d,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4*d,s:(Math.random()*18+10)*d,c:cols[i%cols.length],life:1})}
+  if(!running){running=true;requestAnimationFrame(tick)}
+};
+const tick=()=>{
+  fc.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.25*devicePixelRatio;p.vx*=.985;p.life-=.012;fc.globalAlpha=Math.max(p.life,0);heart(p.x,p.y,p.s,p.c)}
+  fc.globalAlpha=1;
+  if(parts.length)requestAnimationFrame(tick);else running=false;
+};
+
+/* Abrir */
+$('open').onclick=e=>{
+  aud.play().catch(()=>ui(false));
+  const r=$('open').getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,90);
+  $('intro').classList.add('gone');$('main').removeAttribute('aria-hidden');$('main').classList.add('show');document.body.classList.remove('locked');scrollTo(0,0);
+  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();typeAll()}},{threshold:.15});
+  io.observe($('letter'));
+};
+
+/* Besitos */
+let besos=0;
+$('kiss').onclick=e=>{
+  besos++;
+  $('kc').textContent=besos===1?'Te mandé 1 besito 💋':`Te mandé ${besos} besitos 💋`;
+  burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,40);
+};
+}
+</script>
+</body>
+</html>
