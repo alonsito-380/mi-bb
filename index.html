@@ -241,11 +241,15 @@ $('open').onclick=e=>{
 };
 
 /* Besitos */
-let besos=0;
+const SB='https://pfmzlpfganoyadovtefk.supabase.co/rest/v1/besitos',KEY='sb_publishable_p902R1slermWkFxW8mRBgQ_8JdxDzsS';
+let besos=0;try{besos=+localStorage.getItem('besitos')||0}catch(e){}
+const showB=()=>{$('kc').textContent=besos?(besos===1?'Me has mandado 1 besito 💋':`Me has mandado ${besos} besitos 💋`):''};
+showB();
 $('kiss').onclick=e=>{
-  besos++;
-  $('kc').textContent=besos===1?'Te mandé 1 besito 💋':`Te mandé ${besos} besitos 💋`;
+  besos++;try{localStorage.setItem('besitos',besos)}catch(_){}
+  showB();
   burst(e.clientX||innerWidth/2,e.clientY||innerHeight/2,40);
+  fetch(SB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:'{}',keepalive:true}).catch(()=>{});
 };
 }
 </script>
