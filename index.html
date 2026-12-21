@@ -73,7 +73,7 @@ body.locked{overflow:hidden}
   <div class="me"><img src="img/foto2.jpg" alt="Tú sonriendo"></div>
   <button class="player" id="player" aria-label="Pausar o reproducir la música">
     <span class="pp" id="pp">❚❚</span>
-    <span><b>Nunca Dije · Kaay</b><small id="st">Sonando para ti</small></span>
+    <span><b>Fallin’ All In You · Shawn Mendes</b><small id="st">Sonando para ti</small></span>
     <span class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </button>
   <audio id="aud" src="song.mp3" preload="auto" loop></audio>
@@ -90,9 +90,9 @@ body.locked{overflow:hidden}
 .letter .firma{font-family:"Parisienne",cursive;font-size:36px;color:#d93b77;text-align:end;margin:6px 0 0}
 </style>
 <article class="letter" id="letter">
-  <h3>Mi amor ❤️</h3>
+  <h3>Hola, amor mío…</h3>
   <div id="paras"></div>
-  <p class="firma">Te amo muchísimo</p>
+  <p class="firma">Con muchísimo amor, tu niño lokito 😔<br>ATT: Alonsito 😘</p>
 </article>
 
 <style>
@@ -149,14 +149,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
 /* Carta */
-const textos=[
-"Quiero que sepas que, aunque prácticamente no voy a estar contigo durante un mes, eso no significa que vaya a dejar de amarte ni un poquito. Quiero que durante todos esos días nunca olvides lo muchísimo que te amo y lo importante que eres para mí.",
-"Eres un chico increíble, lindo, trabajador y con un corazón que me enamoró muchísimo. Me siento muy afortunado de tenerte en mi vida. Quizá no pueda estar a tu lado todos los días, abrazarte o darte besitos, pero quiero que tengas presente que mi cariño por ti seguirá aquí, tan grande como siempre.",
-"También quiero que sepas algo: me gusta mucho bromear contigo y hacerte reír. Nunca lo hago con la intención de hacerte sentir mal, al contrario, simplemente quiero sacarte una sonrisa, alegrarte un poquito el día y verte feliz. Aunque a veces siento que mis bromas no te gustan mucho, quiero que sepas que siempre las hago con cariño. ❤️",
-"Me enamoraste a pesar de todo, incluso de las circunstancias, y cada día encuentro más razones para quererte. No olvides que tienes a alguien que te ama, que cree en ti y que desea verte cumplir todos tus sueños.",
-"Y por cierto… JAJAJAJA, ¡TU AMARRE SÍ FUNCIONÓ! 😂❤️ Porque mira nada más, aquí estoy, bien enamorado de ti y feliz de tenerte en mi vida.",
-"Te súper amo, mi niño. No lo olvides nunca. Aunque pase casi un mes sin estar cerquita de ti, mi cariño no va a cambiar. Aquí estoy contigo, eligiéndote y queriéndote con todo mi corazón.",
-"No olvides que eres mi persona favorita. Te amo muchísimo. ❤️"];
+const textos=["Soy yo. ❤️", "No sé ni cómo empezar a explicarte todo lo que siento por ti, porque a veces las palabras se me quedan pequeñas para expresar lo mucho que te amo. Ya pasó un día y sí… sí te extraño muchísimo, más de lo que te imaginas. Es increíble cómo alguien puede hacer tanta falta en tan poquito tiempo. Me haces falta tú, tus palabras, tu cariño, tu atención y esa manera tan bonita que tienes de hacerme sentir especial.", "¿Sabes algo? Me enamoré de ti de una manera que ni yo mismo imaginaba. Me enamoré de tu forma de ser, de lo atento que eres, de tus pequeños detalles, de cómo me tratas y de esa manera tan tuya de hacer que mi corazón se sienta feliz. Eres un chico tan lindo, mi niño, y no hablo solamente de lo que se ve por fuera, sino de esa personita tan hermosa que llevas dentro.", "Eres diferente a los demás, y créeme que eso es lo que más me encanta de ti. No necesito que seas perfecto, porque para mí lo bonito está en que seas tú, con tus virtudes, tus defectos, tus ocurrencias y cada cosita que te hace único. No sabes lo bonito que es tener a alguien como tú en mi vida y poder decir que mi corazón encontró a una persona tan especial.", "Quiero que sepas que no eres alguien más en mi vida, eres alguien que poco a poquito se ha convertido en una parte muy bonita de mis días. Eres esa persona que me saca sonrisas sin siquiera intentarlo, que hace que espere con ilusión un mensajito y que logra que te piense incluso cuando estoy haciendo cualquier otra cosa.", "Y si algún día llegas a preguntarte cuánto te amo, quiero que recuerdes esto: te amo muchísimo, más allá de la distancia, de los días y de los momentos en los que no podemos estar juntitos. Quiero seguir conociéndote, seguir enamorándome de ti, compartir momentos bonitos y demostrarte con hechos que lo que siento por ti es sincero.", "Ojalá pudiera estar ahora mismo contigo para abrazarte muy fuerte, darte muchos besitos y susurrarte al oído todo lo que estas palabras intentan decirte.", "Gracias por ser tú, por llegar a mi vida y por hacerme sentir tantas cosas tan bonitas.", "Te amo con todo mi corazoncito, mi niño hermoso. Y créeme que, si volviera a tener la oportunidad de conocerte, volvería a elegirte una y mil veces. ❤️🥺"];
 const paras=$('paras');
 paras.innerHTML=textos.map(x=>'<p><span class="rest">'+x+'</span></p>').join('');
 const ps=[...paras.children];
