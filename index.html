@@ -6,12 +6,12 @@
 <title>Para ti, mi niño</title>
 <meta name="claude:search" content="Una carta de amor digital bajo un cielo de noche con estrellas. Se toca un corazón brillante que explota en corazones, empieza la música y se escribe la carta letra por letra. Fotos tipo polaroid colgadas de un hilo y un botón para mandar besos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--sky1:#070a22;--sky2:#1a1146;--pink:#ff6fa5;--pink2:#ffb3cf;--gold:#ffd98a;--ink:#f4f1ff;--soft:#c4bdf0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:17px/1.65 "Quicksand",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,#2a0f3d);min-height:100vh}
-h1,h2,.script{font-family:"Parisienne",cursive;font-weight:400;line-height:1.05;margin:0}
+h1,h2,.script{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 #sky{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
@@ -26,7 +26,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 <style>
 #intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity 1.2s ease,visibility 1.2s}
 #intro.gone{opacity:0;visibility:hidden}
-#intro h1{font-size:clamp(52px,15vw,84px);color:var(--pink2);text-shadow:0 0 24px #ff6fa580}
+#intro h1{font-size:clamp(38px,11vw,60px);color:var(--pink2);text-shadow:0 0 24px #ff6fa580}
 #intro .sub{color:var(--soft);margin:10px 0 42px;font-size:17px}
 .hb{position:relative;width:150px;height:150px;border:0;background:none;padding:0;animation:beat 1.3s ease-in-out infinite}
 .hb svg{width:100%;height:100%;filter:drop-shadow(0 0 22px #ff6fa5) drop-shadow(0 0 50px #ff6fa580)}
@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 main{opacity:0;visibility:hidden;transform:translateY(30px);transition:opacity 1.4s ease .5s,transform 1.4s ease .5s,visibility 0s .5s;position:relative;z-index:1;max-width:760px;margin:0 auto;padding:48px 18px 80px}
 .hero{display:grid;justify-items:center;text-align:center;gap:18px}
 .moon{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6d8,var(--gold) 60%,#e9b04f);box-shadow:0 0 40px #ffd98a90,0 0 90px #ffd98a40}
-.hero h2{font-size:clamp(54px,15vw,86px);color:var(--pink2);text-shadow:0 0 22px #ff6fa560}
+.hero h2{font-size:clamp(38px,11vw,60px);color:var(--pink2);text-shadow:0 0 22px #ff6fa560}
 .me{position:relative;width:min(300px,72vw);aspect-ratio:1;border-radius:50%;padding:6px;box-shadow:0 0 40px #ff6fa550}
 .me::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--pink),var(--gold),var(--pink2),var(--pink));animation:spin 8s linear infinite;will-change:transform}
 .me img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:5px solid var(--sky1)}
@@ -82,12 +82,12 @@ body.locked{overflow:hidden}
 <style>
 .letter{margin:64px auto 0;position:relative;background:#fffaf6;color:#2b1b3d;border-radius:6px;padding:46px 24px 34px;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff20;background-image:repeating-linear-gradient(transparent 0 31px,#f0dbe5 31px 32px);background-position:0 30px;rotate:-.6deg}
 .letter::before{content:"";position:absolute;top:-16px;left:50%;translate:-50%;width:120px;height:32px;background:#ffb3cfcc;rotate:-3deg;border-radius:3px}
-.letter h3{font-family:"Parisienne",cursive;font-weight:400;font-size:44px;color:#d93b77;margin:0 0 10px;line-height:1.1}
+.letter h3{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:30px;color:#d93b77;margin:0 0 10px;line-height:1.2}
 .letter p{margin:0 0 16px;font-size:17.5px;line-height:32px;min-height:1px}
 .letter p .rest{color:transparent}
 .letter p .c{border-right:2px solid #d93b77;animation:blink .8s step-end infinite}
 @keyframes blink{50%{border-color:transparent}}
-.letter .firma{font-family:"Parisienne",cursive;font-size:36px;color:#d93b77;text-align:end;margin:6px 0 0}
+.letter .firma{font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:21px;color:#d93b77;text-align:end;margin:6px 0 0}
 </style>
 <article class="letter" id="letter">
   <h3>Hola, amor mío…</h3>
@@ -97,7 +97,7 @@ body.locked{overflow:hidden}
 
 <style>
 .wall{margin-top:80px;text-align:center}
-.wall h2{font-size:clamp(46px,12vw,66px);color:var(--pink2)}
+.wall h2{font-size:clamp(32px,9vw,48px);color:var(--pink2)}
 .wall .hint{color:var(--soft);font-size:15px;margin:4px 0 18px}
 .line{position:relative;padding-top:26px}
 .line::before{content:"";position:absolute;left:-20px;right:-20px;top:22px;height:2px;background:linear-gradient(90deg,transparent,#ffd98a,transparent);box-shadow:0 0 10px #ffd98a}
@@ -107,7 +107,7 @@ body.locked{overflow:hidden}
 .pol:nth-child(even){rotate:2deg}
 .pol::before{content:"";position:absolute;top:-16px;left:50%;translate:-50%;width:14px;height:28px;background:#c98a5a;border-radius:3px;box-shadow:inset 0 0 0 2px #a86d42}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.pol figcaption{position:absolute;left:0;right:0;bottom:6px;font-family:"Parisienne",cursive;font-size:24px;color:#d93b77}
+.pol figcaption{position:absolute;left:0;right:0;bottom:6px;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:17px;color:#d93b77}
 @keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
 .nav{display:flex;justify-content:center;gap:14px}
 .nav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:var(--ink);font-size:22px}
@@ -121,13 +121,13 @@ body.locked{overflow:hidden}
 
 <style>
 .kiss{margin-top:80px;text-align:center;display:grid;justify-items:center;gap:16px}
-.kiss h2{font-size:clamp(42px,11vw,60px);color:var(--gold);text-shadow:0 0 20px #ffd98a60}
+.kiss h2{font-size:clamp(32px,9vw,48px);color:var(--gold);text-shadow:0 0 20px #ffd98a60}
 .kiss p{margin:0;color:var(--soft);max-width:36ch}
 .kb{min-height:58px;padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff8db8,#e8306f);color:#fff;font-weight:700;font-size:18px;box-shadow:0 12px 34px #e8306f70}
 .kb:active{transform:scale(.96)}
 #kc{color:var(--pink2);font-weight:700;min-height:1.6em}
 .end{margin-top:70px;text-align:center}
-.end .script{font-size:clamp(38px,10vw,54px);color:var(--pink2)}
+.end .script{font-size:clamp(28px,8vw,40px);color:var(--pink2)}
 .end small{display:block;color:var(--soft);margin-top:6px;font-size:15px}
 </style>
 <section class="kiss">
