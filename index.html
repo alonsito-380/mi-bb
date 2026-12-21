@@ -98,26 +98,28 @@ body.locked{overflow:hidden}
 <style>
 .wall{margin-top:80px;text-align:center}
 .wall h2{font-size:clamp(32px,9vw,48px);color:var(--pink2)}
-.wall .hint{color:var(--soft);font-size:15px;margin:4px 0 18px}
-.line{position:relative;padding-top:26px}
-.line::before{content:"";position:absolute;left:-20px;right:-20px;top:22px;height:2px;background:linear-gradient(90deg,transparent,#ffd98a,transparent);box-shadow:0 0 10px #ffd98a}
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 30px 30px;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.pol{flex:0 0 min(68%,250px);scroll-snap-align:center;margin:0;background:#fff;padding:10px 10px 38px;border-radius:3px;box-shadow:0 16px 34px #0009;position:relative;rotate:-2deg}
-.pol:nth-child(even){rotate:2deg}
-.pol::before{content:"";position:absolute;top:-16px;left:50%;translate:-50%;width:14px;height:28px;background:#c98a5a;border-radius:3px;box-shadow:inset 0 0 0 2px #a86d42}
-.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.pol figcaption{position:absolute;left:0;right:0;bottom:6px;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:17px;color:#d93b77}
-@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
-.nav{display:flex;justify-content:center;gap:14px}
-.nav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:var(--ink);font-size:22px}
+.wall .hint{color:var(--soft);font-size:15px;margin:4px 0 22px}
+.grid{columns:2;column-gap:14px;text-align:start}
+@media(min-width:640px){.grid{columns:3}}
+.ph{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:18px;overflow:hidden;background:#fff;padding:6px;box-shadow:0 10px 24px #0007;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.ph.in{opacity:1;transform:none}
+.ph button{display:block;width:100%;padding:0;border:0;background:none;border-radius:13px;overflow:hidden}
+.ph img{display:block;width:100%;height:auto;border-radius:13px}
+.ph figcaption{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px 4px;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;font-size:15px;color:#d93b77}
+.ph::after{content:"♥";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#ff6fa5;color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 3px 10px #0005}
+#lb{position:fixed;inset:0;z-index:30;background:#070a22f2;display:none;align-items:center;justify-content:center;padding:60px 14px}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 20px 60px #000}
+#lb .x,#lb .lp,#lb .ln{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;font-size:24px}
+#lb .x{top:14px;right:14px}#lb .lp{left:10px;top:50%;translate:0 -50%}#lb .ln{right:10px;top:50%;translate:0 -50%}
+#lb p{position:absolute;bottom:16px;left:0;right:0;text-align:center;margin:0;font-family:"Fredoka",system-ui,sans-serif;font-weight:600;color:var(--pink2);font-size:18px}
 </style>
 <section class="wall">
   <h2>Mis fotos favoritas de ti</h2>
-  <p class="hint">Desliza para verlas todas</p>
-  <div class="line"><div class="track" id="track"></div></div>
-  <div class="nav"><button id="prev" aria-label="Foto anterior">‹</button><button id="next" aria-label="Foto siguiente">›</button></div>
+  <p class="hint">Toca una foto para verla en grande</p>
+  <div class="grid" id="grid"></div>
 </section>
+<div id="lb" role="dialog" aria-label="Foto en grande"><button class="x" id="lbx" aria-label="Cerrar">✕</button><button class="lp" id="lbp" aria-label="Anterior">‹</button><img id="lbi" alt=""><button class="ln" id="lbn" aria-label="Siguiente">›</button><p id="lbc"></p></div>
 
 <style>
 .kiss{margin-top:80px;text-align:center;display:grid;justify-items:center;gap:16px}
@@ -172,13 +174,21 @@ const typeAll=async()=>{
 };
 
 /* Fotos */
-const fotos=[1,13,12,4,14,5,6];
-const notas=['mi niño','mi sonrisa favorita','te amo','mi vida','precioso','mi amor','guapo','mío ♥','mi todo','siempre tú'];
-const track=$('track');
-track.innerHTML=fotos.map((n,i)=>`<figure class="pol"><img src="img/foto${n}.jpg" alt="Foto de ti" loading="lazy"><figcaption>${notas[i%notas.length]}</figcaption></figure>`).join('');
-const step=d=>track.scrollBy({left:d*(track.firstElementChild.offsetWidth+18),behavior:'smooth'});
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const fotos=[18,1,13,20,16,12,19,4,14,21,5,17,6];
+const notas=['mi niño','mi sonrisa favorita','te amo','mi vida','precioso','mi amor','guapo','mío','mi todo','siempre tú','mi bebé','mi corazón','lindo'];
+const grid=$('grid');
+grid.innerHTML=fotos.map((n,i)=>`<figure class="ph"><button data-i="${i}" aria-label="Ver foto en grande"><img src="img/foto${n}.jpg" alt="Foto de ti" loading="lazy" decoding="async"></button><figcaption>${notas[i%notas.length]}</figcaption></figure>`).join('');
+const seen=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');seen.unobserve(x.target)}}),{rootMargin:'0px 0px -40px 0px'});
+grid.querySelectorAll('.ph').forEach(f=>reduce?f.classList.add('in'):seen.observe(f));
+const lb=$('lb'),lbi=$('lbi'),lbc=$('lbc');let cur=0;
+const show=i=>{cur=(i+fotos.length)%fotos.length;lbi.src=`img/foto${fotos[cur]}.jpg`;lbc.textContent=notas[cur%notas.length]+' ♥'};
+grid.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;show(+b.dataset.i);lb.classList.add('open')};
+$('lbx').onclick=()=>lb.classList.remove('open');
+$('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key==='Escape')lb.classList.remove('open')});
 
 /* Música */
 const aud=$('aud'),pp=$('pp'),st=$('st'),bars=$('bars');
